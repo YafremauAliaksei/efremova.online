@@ -63,7 +63,7 @@ services:
   postgres:
     # Закреплён по хешу: тег можно перевесить на другой образ, хеш — нет.
     # Обновляет Dependabot (docker-compose), вместе с хешем.
-    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -133,7 +133,7 @@ services:
   # (docs/15-server-runbook.md), хранится только в .env на сервере
   cloudflared:
     # Закреплён по хешу: :latest на боевом сервере — чужой код без проверки
-    image: cloudflare/cloudflared:2026.10.1@sha256:a15a3b50b8dabd57ac2090e9484c0247dba9dfa1f0df4d298d4317f9d69eb2d5
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     restart: unless-stopped
     command: ['tunnel', '--no-autoupdate', 'run']
     environment:
